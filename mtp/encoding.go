@@ -348,8 +348,7 @@ func Encode(w io.Writer, iface any) error {
 
 	val := reflect.ValueOf(iface)
 	if val.Kind() != reflect.Ptr {
-		msg := fmt.Sprintf("need ptr argument: %T", iface)
-		return fmt.Errorf(msg)
+		return fmt.Errorf("need ptr argument: %T", iface)
 		//panic("need ptr argument: %T")
 	}
 	val = val.Elem()
